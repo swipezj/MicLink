@@ -1,0 +1,19 @@
+[package]
+name = "miclink"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+rust-version = "1.90"
+
+[dependencies]
+qrcode = { version = "0.14", default-features = false }
+rustls = { version = "0.23", default-features = false, features = ["std", "ring"] }
+rcgen = { version = "0.13", default-features = false, features = ["ring", "crypto"] }
+ring = "0.17"
+subtle = "2.6"
+
+[target.'cfg(windows)'.dependencies]
+cpal = "0.15.3"
+
+[profile.release]
+strip = true
